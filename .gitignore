@@ -7,8 +7,8 @@ dist/
 # Environment variables
 .env
 
-# Large AI model weights (GitHub has a 100 MB file limit)
-backend/models/
+# Large Stable Diffusion model weights
+backend/models/*.safetensors
 
 # Generated / temporary images
 backend/*.png
