@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Environment variables
+.env
+
+# Large AI model weights (GitHub has a 100 MB file limit)
+backend/models/
+
+# Generated / temporary images
+backend/*.png
+
+# Archives
+*.rar
+*.zip
+
+# OS / editor files
+.DS_Store
+Thumbs.db

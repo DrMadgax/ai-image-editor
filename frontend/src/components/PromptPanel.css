@@ -1,0 +1,26 @@
+.panel {
+  background: transparent;
+  border: none;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}

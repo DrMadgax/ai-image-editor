@@ -1,0 +1,28 @@
+.upload-input {
+  margin-bottom: 12px;
+  color: #cbd5e1;
+}
+
+/* Glass Canvas Box */
+.canvas-container {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  border: 1px solid #1f2937;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+/* Cursor */
+.stage {
+  cursor: crosshair;
+}
+
+/* Selection text */
+.selection-info {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #94a3b8;
+}

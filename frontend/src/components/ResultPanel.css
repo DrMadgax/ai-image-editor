@@ -1,0 +1,18 @@
+.panel {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  border: 1px solid #1f2937;
+  padding: 16px;
+}
+
+.result-card {
+  display: flex;
+  gap: 10px;
+}
+
+.result-card p {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1e293b;
+}
