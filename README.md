@@ -15,40 +15,104 @@ ai-image-editor/
 
 ## Prerequisites
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with WSL 2 on Windows)
-- NVIDIA GPU + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) (required by `generate.py` for CUDA inference on `generate` and `edit`)
-- Model weights placed manually in `backend/models/` (**not** downloaded automatically by Docker or tracked in Git):
-  - `realisticVision.safetensors` (~2.1 GB — exceeds GitHub's 100 MB limit)
-  - `room_type_model.pth` (~16 MB)
-  - `style_model.pth` (~16 MB)
+1. **Docker Desktop**
+   - Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it so the Docker engine is running.
+   - On Windows, make sure **WSL 2** is enabled when prompted during setup.
+2. **Git** (to clone this repository) — [git-scm.com](https://git-scm.com/downloads).
+3. **NVIDIA GPU + Drivers** *(required for Generate & Edit)*
+   - `generate.py` uses CUDA (`torch==2.7.1+cu118`).
+   - Install up-to-date NVIDIA drivers and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) (on Windows with Docker Desktop + WSL 2, NVIDIA GPU support works out of the box once your Windows driver is updated).
+4. **AI Model Weights** *(not included in Git and NOT downloaded automatically by Docker)*
+   - Copy these 3 files into the `backend/models/` folder:
+     - `realisticVision.safetensors` (~2.1 GB — exceeds GitHub's 100 MB file limit)
+     - `room_type_model.pth` (~16 MB)
+     - `style_model.pth` (~16 MB)
 
-> **Note:** Docker automatically installs all Node, Python, PyTorch, `diffusers`, `timm`, and MongoDB dependencies, and mounts `./backend/models` as a read-only volume. If you clone this repository on a new machine, you must copy the 3 model files above into `backend/models/` before running `docker compose up --build`.
+> **Note:** You do **not** need to install Node.js, Python, PyTorch, or MongoDB on your computer. Docker automatically installs and runs all of them inside containers.
 
-## Setup & Running with Docker
+---
 
-1. *(Optional)* Copy `.env.example` to `.env` and set your own `JWT_SECRET`:
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+## Step-by-Step Setup
 
-2. Build and start all services from the project root:
-   ```powershell
-   docker compose up --build -d
-   ```
+### 1. Clone the repository
+Open a terminal (PowerShell on Windows) and run:
+```powershell
+git clone <your-repo-url>
+cd ai-image-editor
+```
 
-3. Open the app:
-   - **Frontend:** http://localhost:5173
-   - **Backend API:** http://localhost:3000
-   - **MongoDB:** `mongodb://localhost:27017/roomai`
+### 2. Add the model files
+Create the folder `backend/models` (if it does not exist) and place all 3 model files inside it:
+```text
+ai-image-editor/backend/models/realisticVision.safetensors
+ai-image-editor/backend/models/room_type_model.pth
+ai-image-editor/backend/models/style_model.pth
+```
 
-4. On your first run, **register a new account** and log in so history saving works.
+### 3. *(Optional)* Set a custom JWT secret
+Copy `.env.example` to `.env` and change `JWT_SECRET` if you want a custom value:
+```powershell
+Copy-Item .env.example .env
+```
+If you skip this step, a default secret is used automatically.
 
-## Managing Containers
+### 4. Make sure Docker Desktop is running
+Open **Docker Desktop** from the Start menu and wait until it shows **Engine running**.
 
-- **Stop (keeps it in Docker Desktop GUI):** `docker compose stop` (or click **Stop ■** in Docker Desktop)
-- **Start again:** `docker compose start` (or click **Play ▶** in Docker Desktop)
-- **Remove containers (keeps MongoDB data volume):** `docker compose down`
-- **View logs:** `docker compose logs -f`
+### 5. Build and start the app
+From the `ai-image-editor` project folder, run:
+```powershell
+docker compose up --build -d
+```
+> **First run:** Docker will download the base images, Node packages, Python packages, PyTorch (CUDA 11.8), and MongoDB. This is a large download (several GB) and can take a few minutes. Subsequent starts take only a few seconds.
+
+### 6. Open the app in your browser
+- **Frontend (app UI):** http://localhost:5173
+- **Backend API:** http://localhost:3000
+- **MongoDB:** `mongodb://localhost:27017/roomai`
+
+### 7. Create an account (for History)
+Docker starts with a fresh, empty MongoDB database. On your first visit to http://localhost:5173, **register a new account and log in** so your generated, edited, and analyzed items can be saved to History.
+
+---
+
+## Starting & Stopping Later
+
+### Using Docker Desktop (no terminal needed)
+1. Open **Docker Desktop** → **Containers**.
+2. Click **Stop ■** next to `ai-image-editor` to stop all 3 services (uses 0% CPU/RAM/GPU while stopped).
+3. Click **Play ▶** next to `ai-image-editor` to start them again anytime.
+
+### Using the terminal (from `ai-image-editor/`)
+- **Stop (keeps it listed in Docker Desktop GUI):**
+  ```powershell
+  docker compose stop
+  ```
+- **Start again:**
+  ```powershell
+  docker compose start
+  ```
+- **Stop and remove containers (keeps your MongoDB data volume):**
+  ```powershell
+  docker compose down
+  ```
+  *(To bring it back into the GUI after `down`, run `docker compose up -d`.)*
+- **View live logs:**
+  ```powershell
+  docker compose logs -f
+  ```
+
+---
+
+## Troubleshooting
+
+- **`docker` is not recognized in terminal:** Restart your terminal or computer after installing Docker Desktop.
+- **History is empty or fails to save:** Make sure you are **registered and logged in** with an account in the current Docker MongoDB database.
+- **Generate/Edit fails with CUDA error:** Confirm your NVIDIA driver is installed, Docker Desktop is using WSL 2, and the `deploy.resources.reservations.devices` GPU section in `docker-compose.yml` is enabled.
+- **Model file not found error:** Verify the 3 model files are inside `backend/models/` with the exact filenames listed above.
+- **Rebuild after editing code or `requirements.txt`:** Run `docker compose up --build -d`.
+
+---
 
 ## Backend API Endpoints
 
