@@ -17,10 +17,12 @@ ai-image-editor/
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with WSL 2 on Windows)
 - NVIDIA GPU + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) (required by `generate.py` for CUDA inference on `generate` and `edit`)
-- Model weights placed in `backend/models/`:
-  - `realisticVision.safetensors`
-  - `room_type_model.pth`
-  - `style_model.pth`
+- Model weights placed manually in `backend/models/` (**not** downloaded automatically by Docker or tracked in Git):
+  - `realisticVision.safetensors` (~2.1 GB — exceeds GitHub's 100 MB limit)
+  - `room_type_model.pth` (~16 MB)
+  - `style_model.pth` (~16 MB)
+
+> **Note:** Docker automatically installs all Node, Python, PyTorch, `diffusers`, `timm`, and MongoDB dependencies, and mounts `./backend/models` as a read-only volume. If you clone this repository on a new machine, you must copy the 3 model files above into `backend/models/` before running `docker compose up --build`.
 
 ## Setup & Running with Docker
 
